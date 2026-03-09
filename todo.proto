@@ -1,0 +1,54 @@
+syntax = "proto3";
+
+package todo;
+
+import "google/protobuf/empty.proto";
+
+// Todo model
+message Todo {
+  string id = 1;
+  string title = 2;
+  bool completed = 3;
+}
+
+// Create
+message CreateTodoRequest {
+  string title = 1;
+}
+
+message CreateTodoResponse {
+  Todo todo = 1;
+}
+
+// Read (get all todos)
+message ReadTodosResponse {
+  repeated Todo todos = 1;
+}
+
+// Update
+message UpdateTodoRequest {
+  string id = 1;
+  string title = 2;
+  bool completed = 3;
+}
+
+message UpdateTodoResponse {
+  Todo todo = 1;
+}
+
+// Delete
+message DeleteTodoRequest {
+  string id = 1;
+}
+
+message DeleteTodoResponse {
+  bool success = 1;
+}
+
+// Service
+service TodoService {
+  rpc Create(CreateTodoRequest) returns (CreateTodoResponse);
+  rpc Read(google.protobuf.Empty) returns (ReadTodosResponse);
+  rpc Update(UpdateTodoRequest) returns (UpdateTodoResponse);
+  rpc Delete(DeleteTodoRequest) returns (DeleteTodoResponse);
+}
